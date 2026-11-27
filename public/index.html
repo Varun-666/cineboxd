@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineBoxd — Film Diary & Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <button id="brand-btn" class="brand" type="button">
+        <span class="dots">
+          <span class="dot orange"></span>
+          <span class="dot green"></span>
+          <span class="dot blue"></span>
+        </span>
+        <span class="brand-name">CineBoxd</span>
+      </button>
+
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="discover">Discover</button>
+        <button class="tab-btn" data-tab="diary">Diary <span id="diary-count" class="count-pill">0</span></button>
+        <button class="tab-btn" data-tab="watchlist">Watchlist <span id="watchlist-count" class="count-pill">0</span></button>
+        <button class="tab-btn" data-tab="letterboxd">Letterboxd RSS</button>
+      </nav>
+
+      <form id="search-form" class="search-bar">
+        <input type="text" id="search-input" placeholder="Search films..." required />
+        <button type="submit">Go</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tab 1: Discover / Search -->
+    <section id="tab-discover">
+      <div class="section-header">
+        <h1 id="discover-title">Trending This Week</h1>
+        <p id="discover-subtitle" class="muted">Click any film to view full details, rate, or add to your watchlist.</p>
+      </div>
+      <div id="movies-grid" class="poster-grid"></div>
+    </section>
+
+    <!-- Tab 2: My Diary (Watched) -->
+    <section id="tab-diary" class="hidden">
+      <div class="section-header">
+        <h1>My Film Diary</h1>
+        <p class="muted">Films you have logged, rated, and reviewed.</p>
+      </div>
+      <div id="diary-list" class="diary-list"></div>
+    </section>
+
+    <!-- Tab 3: Watchlist -->
+    <section id="tab-watchlist" class="hidden">
+      <div class="section-header">
+        <h1>My Watchlist</h1>
+        <p class="muted">Films queued up to watch next.</p>
+      </div>
+      <div id="watchlist-grid" class="poster-grid"></div>
+    </section>
+
+    <!-- Tab 4: Letterboxd RSS Importer -->
+    <section id="tab-letterboxd" class="hidden">
+      <div class="section-header">
+        <h1>Import from Letterboxd RSS</h1>
+        <p class="muted">Enter any public Letterboxd username to view their recent activity and import films into your diary.</p>
+      </div>
+
+      <form id="rss-form" class="rss-form">
+        <input type="text" id="rss-username" placeholder="Letterboxd username (e.g., davidehrlich, jay)" required />
+        <button type="submit" class="btn-green">Load Feed</button>
+      </form>
+
+      <div id="rss-status" class="muted" style="margin-bottom: 1rem;"></div>
+      <div id="rss-list" class="diary-list"></div>
+    </section>
+  </main>
+
+  <!-- Movie Detail & Log/Rate Modal -->
+  <div id="movie-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close">×</button>
+      <div id="modal-backdrop-img" class="modal-hero"></div>
+
+      <div class="modal-body">
+        <div class="modal-main">
+          <img id="modal-poster" class="modal-poster" alt="" />
+          <div class="modal-info">
+            <h2 id="modal-title"></h2>
+            <div id="modal-sub" class="muted"></div>
+            <div id="modal-genres" class="genres"></div>
+            <p id="modal-overview" class="overview"></p>
+            <div id="modal-crew" class="crew"></div>
+            <div id="modal-cast" class="cast"></div>
+          </div>
+        </div>
+
+        <!-- Manage Film Controls (CRUD Form) -->
+        <div class="manage-box">
+          <h3>Manage in Your Library</h3>
+          <div class="manage-actions">
+            <button id="btn-watchlist" class="btn-blue" type="button">+ Watchlist</button>
+            <button id="btn-remove" class="btn-danger hidden" type="button">Remove</button>
+          </div>
+
+          <form id="log-form" class="log-form">
+            <div class="form-row">
+              <label>
+                Your Rating
+                <select id="log-rating">
+                  <option value="">No rating</option>
+                  <option value="5">★★★★★ (5.0)</option>
+                  <option value="4.5">★★★★½ (4.5)</option>
+                  <option value="4">★★★★ (4.0)</option>
+                  <option value="3.5">★★★½ (3.5)</option>
+                  <option value="3">★★★ (3.0)</option>
+                  <option value="2.5">★★½ (2.5)</option>
+                  <option value="2">★★ (2.0)</option>
+                  <option value="1.5">★½ (1.5)</option>
+                  <option value="1">★ (1.0)</option>
+                  <option value="0.5">½ (0.5)</option>
+                </select>
+              </label>
+
+              <label>
+                Watched Date
+                <input type="date" id="log-date" />
+              </label>
+            </div>
+
+            <label>
+              Review / Notes
+              <textarea id="log-review" rows="3" placeholder="Write your thoughts on the film..."></textarea>
+            </label>
+
+            <button type="submit" class="btn-green">Save as Watched</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
